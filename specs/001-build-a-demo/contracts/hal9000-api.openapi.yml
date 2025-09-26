@@ -1,0 +1,315 @@
+openapi: "3.0.3"
+info:
+  title: "hal9000 Math Operations API"
+  description: "Educational demo API for mathematical operations with OpenTelemetry observability"
+  version: "1.0.0"
+  contact:
+    name: "hals-eye Demo"
+    
+servers:
+  - url: "http://localhost:8000"
+    description: "Local development server"
+
+paths:
+  "/health":
+    get:
+      summary: "Health check endpoint"
+      description: "Simple health check to verify service availability"
+      operationId: "health_check"
+      responses:
+        "200":
+          description: "Service is healthy"
+          content:
+            application/json:
+              schema:
+                type: "object"
+                properties:
+                  status:
+                    type: "string"
+                    example: "healthy"
+                  timestamp:
+                    type: "string"
+                    format: "date-time"
+                    example: "2025-09-26T10:00:00Z"
+
+  "/operations/fibonacci":
+    post:
+      summary: "Calculate nth Fibonacci number"
+      description: "Computes the nth Fibonacci number with configurable workload intensity"
+      operationId: "fibonacci_operation"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/FibonacciRequest"
+      responses:
+        "200":
+          description: "Fibonacci calculation completed"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FibonacciResponse"
+        "400":
+          description: "Invalid input parameters"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "500":
+          description: "Internal server error"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  "/operations/primes":
+    post:
+      summary: "Generate prime numbers up to limit"
+      description: "Finds all prime numbers up to the specified limit"
+      operationId: "primes_operation"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PrimesRequest"
+      responses:
+        "200":
+          description: "Prime number generation completed"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PrimesResponse"
+        "400":
+          description: "Invalid input parameters"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "500":
+          description: "Internal server error"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  "/operations/matrix-multiply":
+    post:
+      summary: "Multiply two random matrices"
+      description: "Generates and multiplies two random matrices of variable size based on workload intensity"
+      operationId: "matrix_multiply_operation"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MatrixMultiplyRequest"
+      responses:
+        "200":
+          description: "Matrix multiplication completed"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MatrixMultiplyResponse"
+        "400":
+          description: "Invalid input parameters"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "500":
+          description: "Internal server error"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+components:
+  schemas:
+    FibonacciRequest:
+      type: "object"
+      required:
+        - "n"
+      properties:
+        n:
+          type: "integer"
+          minimum: 1
+          maximum: 100
+          description: "The position in Fibonacci sequence to calculate"
+          example: 10
+        workload_intensity:
+          type: "number"
+          format: "float"
+          minimum: 0.1
+          maximum: 1.0
+          default: 0.5
+          description: "Computational intensity (0.1=light, 1.0=heavy)"
+          example: 0.7
+
+    FibonacciResponse:
+      type: "object"
+      properties:
+        operation_type:
+          type: "string"
+          enum: ["fibonacci"]
+          example: "fibonacci"
+        input_value:
+          type: "integer"
+          example: 10
+        result:
+          type: "integer"
+          description: "The nth Fibonacci number"
+          example: 55
+        execution_time_ms:
+          type: "number"
+          format: "float"
+          description: "Time taken to execute the operation in milliseconds"
+          example: 1.23
+        workload_intensity:
+          type: "number"
+          format: "float"
+          example: 0.7
+        timestamp:
+          type: "string"
+          format: "date-time"
+          example: "2025-09-26T10:00:00Z"
+
+    PrimesRequest:
+      type: "object"
+      required:
+        - "limit"
+      properties:
+        limit:
+          type: "integer"
+          minimum: 2
+          maximum: 10000
+          description: "Upper limit for prime number generation"
+          example: 100
+        workload_intensity:
+          type: "number"
+          format: "float"
+          minimum: 0.1
+          maximum: 1.0
+          default: 0.5
+          description: "Affects algorithm efficiency (0.1=optimized, 1.0=basic)"
+          example: 0.5
+
+    PrimesResponse:
+      type: "object"
+      properties:
+        operation_type:
+          type: "string"
+          enum: ["primes"]
+          example: "primes"
+        input_value:
+          type: "integer"
+          example: 100
+        result:
+          type: "array"
+          items:
+            type: "integer"
+          description: "List of prime numbers up to the limit"
+          example: [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47]
+        result_count:
+          type: "integer"
+          description: "Number of primes found"
+          example: 15
+        execution_time_ms:
+          type: "number"
+          format: "float"
+          example: 2.45
+        workload_intensity:
+          type: "number"
+          format: "float"
+          example: 0.5
+        timestamp:
+          type: "string"
+          format: "date-time"
+          example: "2025-09-26T10:00:00Z"
+
+    MatrixMultiplyRequest:
+      type: "object"
+      properties:
+        workload_intensity:
+          type: "number"
+          format: "float"
+          minimum: 0.1
+          maximum: 1.0
+          default: 0.5
+          description: "Controls matrix size (0.1=small matrices, 1.0=large matrices)"
+          example: 0.8
+
+    MatrixMultiplyResponse:
+      type: "object"
+      properties:
+        operation_type:
+          type: "string"
+          enum: ["matrix_multiply"]
+          example: "matrix_multiply"
+        matrix_dimensions:
+          type: "object"
+          properties:
+            rows:
+              type: "integer"
+              example: 50
+            cols:
+              type: "integer"
+              example: 50
+          description: "Dimensions of the matrices that were multiplied"
+        result_summary:
+          type: "object"
+          properties:
+            checksum:
+              type: "number"
+              format: "float"
+              description: "Checksum of result matrix for verification"
+              example: 12345.67
+            max_value:
+              type: "number"
+              format: "float"
+              description: "Maximum value in result matrix"
+              example: 89.12
+            min_value:
+              type: "number"
+              format: "float"
+              description: "Minimum value in result matrix"
+              example: -23.45
+        execution_time_ms:
+          type: "number"
+          format: "float"
+          example: 15.78
+        workload_intensity:
+          type: "number"
+          format: "float"
+          example: 0.8
+        timestamp:
+          type: "string"
+          format: "date-time"
+          example: "2025-09-26T10:00:00Z"
+
+    ErrorResponse:
+      type: "object"
+      properties:
+        error:
+          type: "string"
+          description: "Error message"
+          example: "Invalid input: n must be between 1 and 100"
+        error_code:
+          type: "string"
+          description: "Machine-readable error code"
+          example: "INVALID_INPUT"
+        timestamp:
+          type: "string"
+          format: "date-time"
+          example: "2025-09-26T10:00:00Z"
+        trace_id:
+          type: "string"
+          description: "OpenTelemetry trace ID for debugging"
+          example: "1234567890abcdef"
+
+tags:
+  - name: "health"
+    description: "Health check operations"
+  - name: "operations"
+    description: "Mathematical operations"

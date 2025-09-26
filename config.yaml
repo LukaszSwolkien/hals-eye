@@ -1,0 +1,45 @@
+# hals-eye Demo Application Configuration
+# Single YAML file containing all telemetry and service settings
+
+# Telemetry Configuration
+telemetry:
+  # Export configuration: "otlp" for Splunk Observability, "console" for local testing
+  exporter_type: "otlp"
+  
+  # OTLP endpoints for Splunk Observability Cloud
+  # Replace 'us1' with your Splunk realm (us0, us1, eu0, jp0, au0)
+  endpoints:
+    traces: "https://ingest.signalfx.com/v2/trace/otlp"
+    metrics: "https://ingest.signalfx.com/v2/datapoint/otlp"
+  
+  # Headers for Splunk Observability authentication
+  headers:
+    X-SF-Token: "<YOUR TOKEN HERE>"
+    Content-Type: "application/x-protobuf"
+  
+  # Trace sampling rate: 0.0 = no traces, 1.0 = all traces
+  trace_sampling_rate: 1.0
+  
+  # Log level: DEBUG, INFO, WARNING, ERROR
+  log_level: "INFO"
+
+# Service Configuration
+services:
+  # hal9000 Backend Service
+  hal9000:
+    host: "localhost"
+    port: 8080
+    # Workload intensity: controls complexity of mathematical operations
+    # 0.1 = light workload, 1.0 = heavy workload
+    workload_intensity: 0.5
+  
+  # Dave Client Service  
+  dave:
+    # Endpoint to connect to hal9000 service
+    endpoint: "http://localhost:8080"
+    
+    # Target service name for OpenTelemetry attribution (appears in service map)
+    target_service_name: "hal9000"
+    
+    # Request interval: time to wait between requests (seconds)
+    request_interval: 2.0
