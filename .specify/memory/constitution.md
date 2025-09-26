@@ -1,9 +1,9 @@
 <!--
 Sync Impact Report:
-Version change: template → 1.0.0
-Modified principles: All principles created from template
-Added sections: Core Principles (5 principles), Performance Standards, Development Workflow, Governance
-Removed sections: None (template sections replaced)
+Version change: 1.0.0 → 1.1.0
+Modified principles: None modified
+Added sections: VI. Observability Security (new principle)
+Removed sections: None
 Templates requiring updates: 
   ✅ .specify/memory/constitution.md (updated)
   ⚠ .specify/templates/plan-template.md (needs version reference update)
@@ -30,6 +30,9 @@ Prefer functional programming style over object-oriented programming when it res
 
 ### V. Auto-Instrumentation Only
 Use OpenTelemetry for instrumentation. All service interactions MUST be traced. Structured logging MUST be used throughout. Metrics MUST be collected for performance monitoring. Use ONLY auto-instrumentation; mixing with manual instrumentation is forbidden to prevent conflicts and maintain consistency.
+
+### VI. Observability Security
+No sensitive information should be exposed in telemetry data or logs. This includes passwords, API keys, personal identifiable information (PII), authentication tokens, or any confidential data. All logging and tracing implementations MUST sanitize sensitive data before output. Use structured logging with explicit field filtering to prevent accidental exposure of sensitive information.
 
 ## Performance Standards
 
@@ -60,4 +63,4 @@ This constitution supersedes all other development practices. Changes require:
 
 All pull requests must verify compliance with these principles. Complexity additions must be explicitly justified against educational goals. When in doubt, choose the simpler approach.
 
-**Version**: 1.0.0 | **Ratified**: 2025-09-26 | **Last Amended**: 2025-09-26
+**Version**: 1.1.0 | **Ratified**: 2025-09-26 | **Last Amended**: 2025-09-26
