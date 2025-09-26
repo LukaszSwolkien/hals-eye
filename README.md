@@ -1,2 +1,10 @@
 # hals-eye
-An educational project inspired by the watchful gaze of HAL9000 from "2001: A Space Odyssey." This repository demonstrates robust observability for distributed services, meticulously applying spec-kit to establish and enforce constitutional instrumentation and observability standards.
+This educational project is inspired by HAL9000’s watchful gaze from "2001: A Space Odyssey." 
+It demonstrates robust observability for distributed services, using [🌱 Spec Kit](https://github.com/github/spec-kit) to establish and enforce key instrumentation and observability standards.
+
+## Architecture
+hal9000 (Service): The main backend service, capable of performing math operations and simulating variable workloads, including CPU-intensive tasks.
+
+Dave (Client): The client process that sends requests to hal9000 to perform math operations.
+
+Both processes are fully instrumented with OpenTelemetry to produce correlated telemetry data (metrics, traces, logs), and exported to backend Observability solution (configurable)
